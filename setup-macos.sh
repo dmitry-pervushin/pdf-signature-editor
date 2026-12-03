@@ -14,7 +14,7 @@ brew install python@3.13 python-tk@3.13 poppler
 PYTHON_BIN="$(brew --prefix)/bin/python3.13"
 "$PYTHON_BIN" -m venv "$SCRIPT_DIR/.venv"
 "$SCRIPT_DIR/.venv/bin/python" -m pip install --upgrade pip
-"$SCRIPT_DIR/.venv/bin/python" -m pip install -r "$SCRIPT_DIR/requirements.txt"
+"$SCRIPT_DIR/.venv/bin/python" -m pip install -r "$SCRIPT_DIR/server/requirements.txt"
 
 echo
 echo "Installation terminée."

@@ -10,15 +10,15 @@
 1. Склонируйте репозиторий в папку NAS, например
    `/volume1/docker/pdf-signature-editor`.
 2. В Container Manager → **Проект** → **Создать** выберите эту папку и
-   существующий файл `docker-compose.yml`. Запустите проект. Альтернатива через SSH:
+   вложенную папку `server/` с файлом `compose.yaml`. Запустите проект. Альтернатива через SSH:
 
    ```bash
-   cd /volume1/docker/pdf-signature-editor
+   cd /volume1/docker/pdf-signature-editor/server
    docker compose up -d --build
    ```
 
 3. Откройте `http://IP-АДРЕС-NAS:8057` в браузере устройства локальной сети.
-   Если порт 8057 занят, измените левую часть `8057:8057` в `docker-compose.yml`.
+   Если порт 8057 занят, измените левую часть `8057:8057` в `server/compose.yaml`.
 
 Контейнер работает без учётных записей. Не настраивайте перенаправление порта
 8057 из Интернета. Если на NAS включён брандмауэр, разрешите этот порт для
@@ -113,14 +113,21 @@ chmod +x setup-macos.sh start-macos.command
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r server/requirements.txt
 .venv/bin/python run.py
 ```
 
 Для разработки веб-версии и запуска всех тестов:
 
 ```bash
-.venv/bin/pip install -r requirements-web.txt pytest
-.venv/bin/python -m flask --app pdf_editor.web run --port 8057
+.venv/bin/pip install -r server/requirements-web.txt pytest
+PYTHONPATH=server .venv/bin/python -m flask --app pdf_editor.web run --port 8057
 .venv/bin/python -m pytest
 ```
+
+## Структура сервера
+
+`server/` содержит Dockerfile, Compose, Python-пакет, зависимости и тесты.
+Корневой `run.py` запускает тот же пакет для GUI на Mac. Обновлятор по topic
+`synology-auto-update` разворачивает содержимое `server/` прямо в
+`/volume1/docker/pdf-signature-editor`, поэтому существующие пути NAS сохраняются.

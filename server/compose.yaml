@@ -1,7 +1,8 @@
 services:
   pdf-signature-editor:
+    image: gh-pdf-signature-editor:latest
+    container_name: container-pdf-signature-editor
     build: .
-    container_name: pdf-signature-editor
     ports:
       - "8057:8057"
     restart: unless-stopped
